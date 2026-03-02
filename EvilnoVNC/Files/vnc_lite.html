@@ -4,6 +4,7 @@
 
 </title>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <style>
         body {
             margin: 0;
@@ -100,7 +101,8 @@
 	rfb.addEventListener("credentialsrequired", credentialsAreRequired);
 	rfb.addEventListener("desktopname", updateDesktopName);
 	rfb.viewOnly = readQueryVariable('view_only', false);
-	rfb.scaleViewport = readQueryVariable('scale', false);
+	rfb.scaleViewport = true;
+	rfb.resizeSession = true;
 
 
 	function start() {

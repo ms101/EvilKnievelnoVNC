@@ -7,7 +7,7 @@ ENV XAUTHORITY=~/.Xauthority
 
 RUN apk update
 #RUN apk add alpine-conf sudo bash xvfb xdpyinfo lightdm-gtk-greeter x11vnc chromium python3 py3-pip git openssl curl gcc libc-dev python3-dev php socat python3-tkinter
-RUN apk add sudo bash strace tzdata xvfb xdpyinfo x11vnc xdotool chromium python3 py3-pip git openssl curl python3-dev php83 php83-openssl socat python3-tkinter
+RUN apk add sudo bash strace tzdata xvfb xdpyinfo x11vnc xdotool xorg-xrandr chromium python3 py3-pip git openssl curl python3-dev php83 php83-openssl socat python3-tkinter
 RUN rm -rf /usr/bin/python && ln -s /usr/bin/python3 /usr/bin/python
 # define timezone
 RUN ln -s /usr/share/zoneinfo/Europe/Berlin /etc/localtime
@@ -38,6 +38,7 @@ RUN mkdir -p /home/user/.vnc && x11vnc -storepasswd false /home/user/.vnc/passwd
 COPY Files/server.sh /home/user/
 COPY Files/startVNC.sh /home/user/
 COPY Files/kiosk.sh /home/user/
+COPY Files/resize_watcher.sh /home/user/
 COPY Files/cookies.py /home/user/
 COPY Files/keylogger.py /home/user/
 COPY Files/vnc_lite.html /home/user/noVNC/

@@ -112,7 +112,15 @@ function sleep (time) {
 	return new Promise((resolve) => setTimeout(resolve, time));
 }
 function DynamicResolution() {
-	let resString = window.innerWidth + "x" + window.innerHeight + "x24";
+	let vw, vh;
+	if (window.visualViewport) {
+		vw = Math.round(window.visualViewport.width * window.devicePixelRatio);
+		vh = Math.round(window.visualViewport.height * window.devicePixelRatio);
+	} else {
+		vw = window.innerWidth;
+		vh = window.innerHeight;
+	}
+	let resString = vw + "x" + vh + "x24";
 	let xhr = new XMLHttpRequest();
 
 	xhr.open("POST", window.location.href, true);

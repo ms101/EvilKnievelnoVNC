@@ -67,7 +67,7 @@ nohup /bin/bash -c "while true; do sleep 5; sudo python3 cookies.py > Downloads/
 
 # start X with given resolution
 #nohup /usr/bin/Xvfb $DISPLAY -screen 0 $RESOLUTION -ac +extension GLX +render -noreset > /dev/null || true &
-nohup /usr/bin/Xvfb $DISPLAY -screen 0 $RESOLUTION -ac +extension GLX +render -noreset > /dev/null &
+nohup /usr/bin/Xvfb $DISPLAY -screen 0 $RESOLUTION -ac +extension GLX +extension RANDR +render -noreset > /dev/null &
 
 # wait until X display is created
 while [[ ! $(xdpyinfo -display $DISPLAY 2> /dev/null) ]]; do sleep .3; done
@@ -77,7 +77,11 @@ while [[ ! $(xdpyinfo -display $DISPLAY 2> /dev/null) ]]; do sleep .3; done
 #nohup startx &
 
 # start x11vnc and novnc_proxy
-nohup x11vnc -xkb -noxrecord -noxfixes -noxdamage -many -shared -display $DISPLAY -rfbauth /home/user/.vnc/passwd -rfbport 5900 "$@" &
+nohup x11vnc -xkb -noxrecord -noxfixes -noxdamage -many -shared -display $DISPLAY -rfbauth /home/user/.vnc/passwd -rfbport 5900 -xrandr resize "$@" &
+
+# start resize watcher to sync Chromium window size with display resolution
+nohup /bin/bash /home/user/resize_watcher.sh &
+
 nohup /home/user/noVNC/utils/novnc_proxy --vnc localhost:5900 --listen 5980
 
 
